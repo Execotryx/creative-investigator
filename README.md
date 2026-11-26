@@ -63,8 +63,8 @@ You can select `creative-investigator:investigate` in Codex, or invoke `/creativ
 
 Allow several minutes for the agent to search and synthesize its findings. The first run also installs locked Python dependencies. On success, the skill returns the report in the conversation and prints the paths to both files under `investigations/<question-slug>-<timestamp>/`.
 
-- `report.md` contains the findings, synthesis, and citations. The agent lists any URLs it could not match to its web-tool calls under **Unverified citations**.
-- `ledger.md` records the research leads and their status.
+- `report.md` contains the findings, synthesis, and citations. **Unverified citations** lists URLs that the agent could not trace to a completed search subagent's findings and that same subagent's web results.
+- `ledger.md` records the research leads, supporting excerpts, and transfer inferences. Excerpts indicate whether they came from a retrieved page or a search snippet.
 
 ## Update or uninstall
 
@@ -82,7 +82,7 @@ Start a new session after an update. If you previously registered a local copy o
 - **Missing credential.** Check that the host's shell can see the variable. Bash and Zsh users can run `test -n "${CREATIVE_INVESTIGATOR_API_KEY:-}" && echo "Anthropic key is set"`. In PowerShell, use `Test-Path Env:CREATIVE_INVESTIGATOR_API_KEY`. Both checks leave the key value out of the output.
 - **Cache or environment permission denied.** In a restricted Codex workspace, set `UV_CACHE_DIR` and `UV_PROJECT_ENVIRONMENT` to separate writable directories before launching Codex. The agent also needs permission to write the report in the chosen working folder.
 - **Network blocked.** The run needs network access to fetch dependencies on first use, call Anthropic, and search the web. If the host asks for approval, review and approve network access for the investigation command.
-- **Authentication, model access, or spend limit error.** Check Anthropic API billing and the key’s access to the models below. Use a smaller number of rounds or adjust the budget for a new run. A run that reached its spend limit may leave partial files in its output folder.
+- **Authentication, model access, or spend limit error.** Check Anthropic API billing and the key’s access to the models below. Use a smaller number of rounds or adjust the budget for a new run. When a run reaches its spend limit, it exits with status 3 and lists any available partial files on stderr. The agent checks citations before handing back a partial report.
 
 ## Run from the command line
 
@@ -97,6 +97,8 @@ uv run --locked --no-dev --project plugins/creative-investigator/agent \
 ```
 
 Use `--out DIR` to choose the output directory, `--seed N` to repeat the concept draw, or `--model` and `--search-model` to set the Anthropic model IDs. The configured defaults are `claude-opus-5-5` for orchestration and `claude-sonnet-5-5` for search. On success, stdout contains only the absolute report path. Progress and errors go to stderr.
+
+Default output directories get a numeric suffix when needed to keep simultaneous runs separate. With `--out DIR`, you can use a new directory or an existing directory that has neither a report nor a ledger. The agent reserves the destination during the run. Ctrl+C releases the reservation and preserves any files already written. If a forced termination leaves a reservation or partial files behind, use a different destination for the retry. A successful run requires a fresh, nonblank report and ledger.
 
 ## Development
 

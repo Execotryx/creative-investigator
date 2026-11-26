@@ -18,7 +18,7 @@ uv run --locked --no-dev --project "<agent dir>" creative-investigator "<questio
 - Pass the user's question as written.
 - `--mode`: `practical` when they want ideas they can apply soon, `speculative` when they want far-out ideas, otherwise leave the default (`balanced`).
 - Leave `--rounds` (3) and `--budget-usd` (10) at their defaults unless the user names a number.
-- Run it from the user's working directory. The output goes to `./investigations/<question>-<time>/` there.
+- Run it from the user's working directory. The agent reserves a new output directory under `./investigations/` for each run and may add a suffix on collision. Use the path printed by the agent.
 
 Tell the user, in one line, that the investigation has started, that it uses their Anthropic API key with the selected budget, and that it takes many minutes.
 
@@ -32,14 +32,14 @@ Tell the user, in one line, that the investigation has started, that it uses the
 
 The exit status says what happened:
 
-- **0**: standard output is the path to `report.md`. Read that file. Its folder also holds `ledger.md`.
+- **0**: standard output is the path to `report.md`. Read that file. Its folder also holds the current run's `ledger.md`.
 - **2**: bad arguments or no Anthropic credential. Show the user the error. If it is the credential, explain how to set `CREATIVE_INVESTIGATOR_API_KEY` in the environment that launches the host and restart the host. Use the startup configuration for the user's shell or desktop app. Do not suggest `ANTHROPIC_API_KEY` in a shell profile instead: the apps themselves would pick it up and switch to API billing. Never ask the user to paste the key into the conversation.
-- **3**: the spend limit was reached. Say so, offer to rerun with a higher `--budget-usd`, and if `report.md` exists in the output folder, give it as a partial result.
+- **3**: the spend limit was reached. Report that outcome. If stderr names a `partial report:` path, read and present that report as partial, including its citation warnings. Include the `partial ledger:` path if present.
 - **127**, or `uv` not found: tell the user to install `uv` (https://docs.astral.sh/uv/).
 - **Any other status**: the run failed. Show the error lines from standard error.
 
 ## 4. Hand back the report
 
-Give the user the report as it is written, including any "Unverified citations" section at the end, and the paths of `report.md` and `ledger.md`. You may shorten it if the user asks, but add no facts, links or conclusions of your own.
+Give the user the report as it is written, including any "Unverified citations" section at the end, and the absolute paths of `report.md` and `ledger.md`. The ledger path uses the same directory as the report. You may shorten it if the user asks, but add no facts, links or conclusions of your own.
 
-If the run failed, report the failure and stop. Do not answer the question from your own knowledge or with your own searches instead.
+For other failures, relay the agent's diagnostic. If the output directory is already reserved or contains previous results, explain that a retry needs a fresh destination. Do not answer the question from your own knowledge or with your own searches instead.

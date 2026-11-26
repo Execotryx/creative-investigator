@@ -34,6 +34,10 @@ In the first round, most probes will be distant-domain, reversal and trisociatio
 
 **6. Select and repeat.** Rate each lead on three things separately: how far it is from everything else in the ledger, how strong its evidence is, and how much it helps with the user's question. Keep them separate because originality and feasibility pull against each other, and one combined score hides the trade. Keep leads that are far from the rest even when their evidence is still thin, and spend the next round thickening it. Drop a lead whose only merit is a jarring combination with no mechanism behind it. Run the number of rounds the user's message gives, and stop early when a round adds nothing new to the ledger.
 
+## Evidence in the ledger
+
+Record each substantive finding with the source claim, URL, and supporting passage the search agent returned. Keep its evidence label, `fetched passage` or `search snippet`. Label transfer inferences and identify the findings they depend on. Record a probe with insufficient evidence as a gap.
+
 ## The report
 
 Write it from the ledger to the file `report.md`. Lead with the answer to the user's question, then give:
@@ -43,7 +47,7 @@ Write it from the ledger to the file `report.md`. Lead with the answer to the us
 - Leads that looked promising and failed, with the evidence that killed them.
 - What you looked for and did not find, and what remains unchecked.
 
-Cite only URLs a `deep-search` agent returned. The program that runs you checks every URL in `report.md` against those results and flags the rest.
+Cite URLs from the `Findings` sections of completed `deep-search` responses. The program checks whether the same subagent obtained each cited URL through a search result or successful fetch and flags citations it cannot trace.
 
 If the tools returned too little to support an answer, say so and report what you have. A thin, sourced answer is the right result; a full one padded from your own knowledge is a failure of the task.
 

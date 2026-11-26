@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import math
 import os
 import re
 from datetime import datetime
@@ -20,9 +21,10 @@ def positive_int(value: str) -> int:
 
 
 def positive_float(value: str) -> float:
-    if float(value) <= 0:
-        raise argparse.ArgumentTypeError("must be above 0")
-    return float(value)
+    budget = float(value)
+    if not math.isfinite(budget) or budget <= 0:
+        raise argparse.ArgumentTypeError("must be finite and above 0")
+    return budget
 
 
 def parse_args(argv: list[str] | None = None) -> Settings:
@@ -49,6 +51,7 @@ def parse_args(argv: list[str] | None = None) -> Settings:
         model=args.model,
         search_model=args.search_model,
         seed=args.seed,
+        unique_out_dir=args.out is None,
     )
 
 
