@@ -41,11 +41,11 @@ Start a new Codex session after installation. To use it from Codex Desktop, rest
 In a terminal, run both commands.
 
 ```sh
-claude plugin marketplace add Execotryx/creative-investigator
+claude plugin marketplace add https://github.com/Execotryx/creative-investigator.git
 claude plugin install creative-investigator@bisociation
 ```
 
-You can also use `/plugin marketplace add Execotryx/creative-investigator` followed by `/plugin install creative-investigator@bisociation` inside a Claude Code session. Start a new session to load the skill.
+You can also use `/plugin marketplace add https://github.com/Execotryx/creative-investigator.git` followed by `/plugin install creative-investigator@bisociation` inside a Claude Code session. Start a new session to load the skill.
 
 ## Run an investigation
 
