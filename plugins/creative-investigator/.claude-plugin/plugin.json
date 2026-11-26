@@ -1,0 +1,11 @@
+{
+  "name": "creative-investigator",
+  "displayName": "Creative Investigator",
+  "version": "0.1.1",
+  "description": "Investigates a question creatively (distant domains, assumption reversal, trisociation) and returns a report built only from what web-search subagents found.",
+  "author": {
+    "name": "Creative Investigator authors"
+  },
+  "license": "MIT",
+  "keywords": ["research", "creativity", "bisociation", "deep-search"]
+}

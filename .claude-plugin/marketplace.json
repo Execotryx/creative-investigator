@@ -1,0 +1,14 @@
+{
+  "name": "bisociation",
+  "owner": {
+    "name": "Creative Investigator authors"
+  },
+  "description": "Creative, sourced investigation of questions.",
+  "plugins": [
+    {
+      "name": "creative-investigator",
+      "source": "./plugins/creative-investigator",
+      "description": "Investigates a question creatively and returns a report built only from what web-search subagents found."
+    }
+  ]
+}

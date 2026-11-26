@@ -1,0 +1,18 @@
+{
+  "name": "creative-investigator",
+  "version": "0.1.1",
+  "description": "Investigates a question creatively (distant domains, assumption reversal, trisociation) and returns a report built only from what web-search subagents found.",
+  "author": {
+    "name": "Creative Investigator authors"
+  },
+  "license": "MIT",
+  "keywords": ["research", "creativity", "bisociation", "deep-search"],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Creative Investigator",
+    "shortDescription": "Creative, sourced investigation of a question",
+    "developerName": "Creative Investigator authors",
+    "category": "Research",
+    "defaultPrompt": ["Investigate creatively: how can a city cut food waste?"]
+  }
+}

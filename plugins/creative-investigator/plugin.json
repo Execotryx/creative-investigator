@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "creative-investigator",
+  "version": "0.1.1",
+  "description": "Investigates a question creatively (distant domains, assumption reversal, trisociation) and returns a report built only from what web-search subagents found.",
+  "author": {
+    "name": "Creative Investigator authors"
+  },
+  "repository": "https://github.com/Execotryx/creative-investigator",
+  "license": "MIT",
+  "keywords": ["research", "creativity", "bisociation", "deep-search"]
+}
